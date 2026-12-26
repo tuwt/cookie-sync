@@ -85,21 +85,21 @@ cookie-sync --target file --out ./gh-state.json -d github.com
 
 ### 首次配置
 
-1. 将 [`install.sh`](install.sh) 中的 `__OWNER__/__REPO__` 替换为你的 GitHub 仓库名。
+1. 本仓库默认地址为 `tuwt/cookie-sync`（已配置在 [`install.sh`](install.sh) 中）。
 2. 打标签并推送即可触发发版：
    ```bash
    git tag v0.1.0
    git push origin v0.1.0
    ```
-3. （可选，启用 Homebrew Tap 自动更新）新建公开仓库 `<owner>/homebrew-tap`，并在本仓库 Secrets 中添加具备该 Tap 仓库 `contents: write` 权限的 PAT，命名为 `HOMEBREW_TAP_TOKEN`。之后每次发版都会自动推送 `Formula/cookie-sync.rb`。
+3. （可选，启用 Homebrew Tap 自动更新）在本仓库 Secrets 中添加具备 `tuwt/homebrew-tap` 仓库 `contents: write` 权限的 PAT，命名为 `HOMEBREW_TAP_TOKEN`。之后每次发版都会自动推送 `Formula/cookie-sync.rb`。
 
 ### 用户安装方式
 
 ```bash
 # 方式一：一键脚本（macOS / Linux）
-curl -fsSL https://raw.githubusercontent.com/<owner>/<repo>/main/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/tuwt/cookie-sync/main/install.sh | sh
 
 # 方式二：Homebrew Tap（推荐 macOS 用户）
-brew install <owner>/tap/cookie-sync
+brew install tuwt/tap/cookie-sync
 brew upgrade cookie-sync
 ```

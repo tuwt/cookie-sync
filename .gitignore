@@ -1,0 +1,4 @@
+/target
+.playwright-cli/
+*.state.json
+*.auth.json

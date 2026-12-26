@@ -1,0 +1,18 @@
+[package]
+name = "cookie-sync"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.88"
+description = "Extract local browser cookies via rookie-cookies and inject into agent-browser or playwright-cli"
+
+[dependencies]
+clap = { version = "4", features = ["derive"] }
+rookie-cookies = "0.6"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tempfile = "3"
+url = "2"
+
+[profile.release]
+lto = true
+strip = "symbols"
